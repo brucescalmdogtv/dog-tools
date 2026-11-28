@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dog Age Calculator — Dog Years to Human Years, by Size — Bruce's Dog Tools</title>
+<meta name="description" content="How old is your dog in human years? Convert dog years properly — not just times seven. Based on the standard veterinary chart, adjusted for small, medium, large, and giant dogs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">Bruce's <span>Dog Tools</span></a>
+  <nav>
+    <a href="can-my-dog-eat.html">Can My Dog Eat…?</a>
+    <a href="dog-age-calculator.html">Age Calculator</a>
+    <a href="feeding-calculator.html">Feeding Calculator</a>
+    <a href="dog-tv.html">Dog TV</a>
+  </nav>
+</header>
+<main>
+  <h1>Dog age calculator</h1>
+  <p class="lede">"One dog year equals seven human years" is a myth — dogs race through their first two years, then age at a pace that depends on their size. Here's the chart vets actually use.</p>
+
+  <section class="tool-card">
+    <div class="controls">
+      <div class="field">
+        <label for="years">Dog's age — years</label>
+        <input type="number" id="years" min="0" max="30" step="1" value="3">
+      </div>
+      <div class="field">
+        <label for="months">— and months</label>
+        <input type="number" id="months" min="0" max="11" step="1" value="0">
+      </div>
+      <div class="field">
+        <label for="size">Adult size</label>
+        <select id="size">
+          <option value="small">Small (under 20 lb)</option>
+          <option value="medium" selected>Medium (20–50 lb)</option>
+          <option value="large">Large (50–90 lb)</option>
+          <option value="giant">Giant (over 90 lb)</option>
+        </select>
+      </div>
+    </div>
+    <div class="result" id="result"></div>
+    <p class="small" style="margin-top:12px;">How it works: the first year of a dog's life ≈ 15 human years, the second adds about 9 more (24 total), and each year after that adds roughly 4 (small), 5 (medium), 6 (large), or 7 (giant) human years. It's an estimate — breed, health, and lifestyle all bend the curve.</p>
+  </section>
+
+  <h2>Why size matters</h2>
+  <p>Big dogs age faster. A Great Dane is a senior at 7, while a Chihuahua the same age is barely middle-aged — which is why giant breeds sadly have shorter lives. However the numbers land, the practical takeaway is the same: senior checkups, joint care, and weight control matter earlier for big dogs.</p>
+  <p>And however old your dog is in human years, they still think leaving them alone is a tragedy. <a href="dog-tv.html">That's what Dog TV is for.</a></p>
+
+  <div class="disclaimer">General information only — individual dogs vary. For age-related health decisions (senior screening, diet changes), your vet is the right calculator.</div>
+</main>
+<footer>
+  By <a href="https://www.youtube.com/@BrucesCalmDogTV" target="_blank" rel="noopener">Bruce's Calm Dog TV</a> ·
+  <a href="https://www.instagram.com/bruce_the_english_golden" target="_blank" rel="noopener">Bruce on Instagram</a>
+</footer>
+<script>
+(function () {
+  var RATES = { small: 4, medium: 5, large: 6, giant: 7 };
+  var els = { y: document.getElementById("years"), m: document.getElementById("months"),
+              s: document.getElementById("size"), out: document.getElementById("result") };
+  function humanYears(age, size) {
+    if (age <= 0) return 0;
+    if (age < 1) return age * 15;
+    if (age < 2) return 15 + (age - 1) * 9;
+    return 24 + (age - 2) * RATES[size];
+  }
+  function stage(h) {
+    if (h < 13) return "a child";
+    if (h < 20) return "a teenager";
+    if (h < 30) return "a young adult";
+    if (h < 50) return "an adult";
+    if (h < 65) return "middle-aged";
+    if (h < 80) return "a senior";
+    return "a very distinguished senior";
+  }
+  function render() {
+    var age = (parseFloat(els.y.value) || 0) + (parseFloat(els.m.value) || 0) / 12;
+    if (age <= 0) { els.out.innerHTML = "Enter your dog's age to see the human equivalent."; return; }
+    if (age > 30) age = 30;
+    var h = humanYears(age, els.s.value);
+    var rounded = h < 10 ? h.toFixed(1) : Math.round(h);
+    els.out.innerHTML = 'Your dog is about <span class="big">' + rounded + ' in human years</span> — ' + stage(h) + ".";
+  }
+  ["input", "change"].forEach(function (evt) {
+    [els.y, els.m, els.s].forEach(function (el) { el.addEventListener(evt, render); });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

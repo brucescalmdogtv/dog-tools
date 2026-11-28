@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Can My Dog Eat…? Food Safety Checker for Dogs — Bruce's Dog Tools</title>
+<meta name="description" content="Can dogs eat grapes, chocolate, peanut butter, bananas? Check 75+ foods instantly: safe, in moderation, or never feed — with the reason why, in plain language.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">Bruce's <span>Dog Tools</span></a>
+  <nav>
+    <a href="can-my-dog-eat.html">Can My Dog Eat…?</a>
+    <a href="dog-age-calculator.html">Age Calculator</a>
+    <a href="feeding-calculator.html">Feeding Calculator</a>
+    <a href="dog-tv.html">Dog TV</a>
+  </nav>
+</header>
+<main>
+  <h1>Can my dog eat…?</h1>
+  <p class="lede">Type a food and get a straight answer before it leaves your plate. Verdicts follow mainstream veterinary guidance — and when the honest answer is "it's complicated," the note says why.</p>
+
+  <input class="search-box" id="q" type="text" placeholder="Try: grapes, peanut butter, carrots…" autocomplete="off">
+  <div class="chips" id="chips">
+    <button class="chip active" data-f="all" type="button">All foods</button>
+    <button class="chip" data-f="safe" type="button">Safe</button>
+    <button class="chip" data-f="moderation" type="button">In moderation</button>
+    <button class="chip" data-f="never" type="button">Never feed</button>
+  </div>
+
+  <div class="verdict" id="verdict"></div>
+  <div class="food-grid" id="grid"></div>
+  <p class="small" id="none" style="display:none;">No match in our list yet. When in doubt, don't feed it — and ask your vet. New foods are added over time.</p>
+
+  <div class="disclaimer">
+    <strong>If your dog just ate something toxic:</strong> don't wait — call your veterinarian or the ASPCA Animal Poison Control Center at <strong>(888) 426-4435</strong> right away. This page is general information, not veterinary advice, and it can't see your dog.
+  </div>
+</main>
+<footer>
+  By <a href="https://www.youtube.com/@BrucesCalmDogTV" target="_blank" rel="noopener">Bruce's Calm Dog TV</a> ·
+  <a href="https://www.instagram.com/bruce_the_english_golden" target="_blank" rel="noopener">Bruce on Instagram</a> ·
+  <a href="dog-tv.html">Leave Dog TV on while you cook</a>
+</footer>
+<script src="assets/foods.js"></script>
+<script>
+(function () {
+  var LABELS = { safe: "Safe", moderation: "In moderation", never: "Never feed" };
+  var q = document.getElementById("q"), grid = document.getElementById("grid"),
+      verdict = document.getElementById("verdict"), none = document.getElementById("none"),
+      filter = "all";
+  function matches(food, term) {
+    if (!term) return true;
+    var hay = (food.name + " " + (food.aka || []).join(" ")).toLowerCase();
+    return hay.indexOf(term.toLowerCase()) !== -1;
+  }
+  function card(food) {
+    return '<div class="food"><span class="badge ' + food.status + '">' + LABELS[food.status] + '</span>' +
+      "<h4>" + food.name + "</h4><p>" + food.note + "</p></div>";
+  }
+  function render() {
+    var term = q.value.trim();
+    var list = window.DOG_FOODS.filter(function (f) {
+      return (filter === "all" || f.status === filter) && matches(f, term);
+    });
+    grid.innerHTML = list.map(card).join("");
+    none.style.display = list.length ? "none" : "block";
+    // Big verdict for a close single match
+    var exact = window.DOG_FOODS.filter(function (f) { return matches(f, term) && term.length >= 3; });
+    if (term && exact.length === 1) {
+      var f = exact[0];
+      verdict.className = "verdict show " + f.status;
+      verdict.innerHTML = "<h3>" + f.name + ": " + LABELS[f.status] + "</h3><p>" + f.note + "</p>";
+    } else {
+      verdict.className = "verdict";
+      verdict.innerHTML = "";
+    }
+  }
+  q.addEventListener("input", render);
+  document.getElementById("chips").addEventListener("click", function (e) {
+    if (e.target.dataset && e.target.dataset.f) {
+      filter = e.target.dataset.f;
+      Array.prototype.forEach.call(document.querySelectorAll(".chip"), function (c) {
+        c.classList.toggle("active", c.dataset.f === filter);
+      });
+      render();
+    }
+  });
+  // Support ?food=grapes deep links
+  var m = /[?&]food=([^&]+)/.exec(location.search);
+  if (m) { q.value = decodeURIComponent(m[1].replace(/\+/g, " ")); }
+  render();
+})();
+</script>
+</body>
+</html>
