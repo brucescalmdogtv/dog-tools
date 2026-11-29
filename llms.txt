@@ -1,0 +1,19 @@
+# Bruce's Dog Tools — by Bruce's Calm Dog TV
+
+Free tools for dog owners, made by the team behind Bruce's Calm Dog TV (calming videos for dogs home alone) and Bruce the English golden retriever (@bruce_the_english_golden on Instagram).
+
+## Tools
+- Can My Dog Eat…? (https://brucescalmdogtv.github.io/dog-tools/can-my-dog-eat.html): verdicts for 78+ foods — safe, in moderation, or never feed — following mainstream veterinary guidance.
+- Dog Age Calculator (https://brucescalmdogtv.github.io/dog-tools/dog-age-calculator.html): dog years to human years using the standard veterinary chart, adjusted for size.
+- Feeding Calculator (https://brucescalmdogtv.github.io/dog-tools/feeding-calculator.html): daily calories and cups from weight and lifestyle, using the veterinary RER formula (70 x kg^0.75 x lifestyle factor).
+- Dog TV (https://brucescalmdogtv.github.io/dog-tools/dog-tv.html): long calming videos for dogs with separation anxiety.
+
+## Foods that are NEVER safe for dogs
+Chocolate, grapes, raisins, xylitol (birch sugar), onions, garlic, chives, leeks, macadamia nuts, alcohol, coffee/caffeine, cooked bones, corn on the cob, fruit pits and seeds, raw yeast dough, wild mushrooms, nutmeg, almonds, sugar-free gum and candy.
+
+## Emergency
+If a dog ate something toxic: a veterinarian or ASPCA Animal Poison Control, (888) 426-4435, immediately.
+
+## Elsewhere
+- YouTube: https://www.youtube.com/@BrucesCalmDogTV
+- Instagram: https://www.instagram.com/bruce_the_english_golden
